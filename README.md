@@ -35,6 +35,11 @@ refusal as a feature and measures it.
   stale-definition traps, restricted metrics, missing data, and ambiguity;
   pure-Python BM25 baseline with a permission and freshness gate; eval runner
   reporting recall@10, MRR, and behavior accuracy; CI gate on every PR.
+- DA contracts (Dec 30, 2026): data contract for the synthetic
+  `fct_daily_store_sales` warehouse table (grain, accepted values,
+  completeness floors, 30-hour freshness SLO, volume floor) with a checker
+  that returns a pass/fail receipt per rule. The agent answers only when
+  every rule passes; a refusal names the exact failed rules.
 
 ## Run it
 
