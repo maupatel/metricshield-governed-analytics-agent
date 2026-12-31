@@ -1,0 +1,36 @@
+{
+  "table": "fct_daily_store_sales",
+  "owner": "analytics-engineering",
+  "grain": [
+    "sale_date",
+    "store_id"
+  ],
+  "required_columns": [
+    "sale_date",
+    "store_id",
+    "region",
+    "orders",
+    "gross_sales",
+    "refunds",
+    "loaded_at"
+  ],
+  "accepted_values": {
+    "region": [
+      "north",
+      "south",
+      "east",
+      "west"
+    ]
+  },
+  "completeness_floor": {
+    "store_id": 1.0,
+    "gross_sales": 0.99,
+    "refunds": 0.95
+  },
+  "freshness": {
+    "timestamp_column": "loaded_at",
+    "max_age_hours": 30
+  },
+  "min_rows": 100,
+  "slo_note": "Daily table, loaded by 06:00 CT. Agent must refuse net-revenue answers when freshness or completeness fails, and name the failing rule."
+}
