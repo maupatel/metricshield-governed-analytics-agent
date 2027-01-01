@@ -40,6 +40,12 @@ refusal as a feature and measures it.
   completeness floors, 30-hour freshness SLO, volume floor) with a checker
   that returns a pass/fail receipt per rule. The agent answers only when
   every rule passes; a refusal names the exact failed rules.
+- Data Science calibration and drift (Dec 31, 2026): confidence
+  calibration table with per-bin standard errors, expected calibration
+  error, Brier score, and population stability index drift on the
+  confidence distribution. ECE above 0.10 or PSI above 0.25 fails the
+  trust verdict: abstain or escalate instead of answering at face-value
+  confidence. See `docs/calibration-drift.md`.
 
 ## Run it
 
